@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Keep this MVP local and session-scoped with a shared React workspace provider; the requested simulation uses no live AI or backend integrations.
+- Keep deterministic legal mapping, amendment checks, and report generation in a browser-safe engine so the same guardrails can be tested independently.
+- Each workspace module has a separate TanStack content route with page metadata; a shared root shell preserves workspace state across navigation.
+- Extract uploaded PDFs with a dynamically imported browser PDF parser; uploads are unverified evidence and never automatically promoted to statutory authority.
